@@ -1,0 +1,283 @@
+﻿ADBMS 2
+
+
+Practical No. 06
+
+
+Aim: Create a temporal database and issue queries on it.
+
+
+A) Create a table EMP_ANT, which stores the account number, name, and valid time say, recruitment data retirement date. Insert records and fire the following queries.
+
+
+a) Find all the employees who join the company on 2/3/2001 b) Find all the employees who will retired on 2/3/2001
+
+
+1. Table Definition:
+
+
+SQL> CREATE TABLE EMP_ANT
+
+
+(
+
+
+ACC_NO NUMBER(10),
+
+
+ANAME VARCHAR2(20),
+
+
+JOIN_DATE DATE,
+
+
+RETIRE_DATE DATE
+
+
+);
+
+
+2. Insertion of different values in the tables.
+
+
+Table Name: EMP ANT
+
+
+Format: EMP_ANT(ACC_NO, ANAME, JOIN_DATE, RETIRE_DATE) SQL> INSERT INTO EMP_ANT VALUES(1, 'AJITI', '02-MAR-2001', '21-MAR 2004'); SQL> INSERT INTO EMP_ANT VALUES(2,'MUKESH', '04-APR-1999', '10- MAY-05'); SQL> INSERT INTO EMP_ANT VALUES(3, 'SANJAY', '01-DEC-1998', '10- JUNE-2002'); SQL> INSERT INTO EMP_ANT VALUES(4, 'PARAG', '15-MAY-2000', '02-MAR 2001'); SQL> INSERT INTO EMP_ANT VALUES(5, 'SIDDHESH', '10-AUG-1995', '9- AUG-2005'); SQL> INSERT INTO EMP_ANT VALUES(6, 'YATIN', '02-MAR-2001', '20-MAR 2005'); SQL> INSERT INTO EMP_ANT VALUES(7, 'KAVITA', '12-SEP-2000', '02-MAR 2001');
+
+
+3. Display Table
+
+
+SQL> SELECT * FROM EMP_ANT;
+
+
+4. Firing queries on the created tables
+
+
+1) Find the employees who have joining date 02-MAR-2001
+
+
+SQL> SELECT * FROM EMP_ANT WHERE JOIN_DATE = '02-MAR-2001';
+
+
+2) Find the employees who have retirement date 02-MAR-2001 SQL> SELECT *FROM EMP_ANT WHERE RETIRE_DATE = '02-MAR-2001';
+
+
+Question: Create a table tbl_shares, which stores the, name of company, number of shares, and price p
+
+
+SQL> SELECT *FROM EMP ANT WHERE RETIRE DATE = '02-MAR-2001'
+
+
+1. Table definition:
+
+
+SQL> CREATE TABLE TEL_SHARES
+
+
+(CNAME VARCHAR2(20), NOFSHARES NUMBER(5), PRICEPSHARE NUMBER(5), TRANSTIME TIMESTAMP(6));
+
+
+2. Insertion of different values in the tables
+
+
+Table Name: TBL_SHARES
+
+
+Format: TBL_SHARES(CNAME, NOOFSHARES, PRICEPSHARE, TRANSTIME)
+
+
+SQL> INSERT INTO TEL_SHARES VALUES('SAIL',250,25,SYSTIMESTAMP); SQL> INSERT INTO TEL_SHARES VALUES('TATATELE',205,20,'05-JUN-04 11.45.00.000000 AM'); SQL> INSERT INTO TEL_SHARES VALUES('WIPRO',250,25,'10-MAR-03 06.15.00.000000 PM'); SQL> INSERT INTO TEL_SHARES VALUES('INFOSYS', 115,15,'08-MAY-01 07.25.00.000000 AM'); SQL> INSERT INTO TEL_SHARES VALUES('BHARTI',140,12,'14-APR-05 05.30.00.000000 PM'); SQL> INSERT INTO TEL_SHARES VALUES('TAJHOTEL',310,30,'12-SEP-03 10.30.00.000000 AM'); SQL> INSERT INTO TEL_SHARES VALUES('MARUTI', 100,250,'21-AUG-04 05.30.00.000000 PM');
+
+
+3. Display Table SQL>SELECT * FROM TEL_SHARES;
+
+
+4. Queries:
+
+
+a) Find all the names of a company whose share price is more than Rs. 100 at 11:45
+
+
+A.M.
+
+
+SQL> SELECT CNAME FROM TEL_SHARES
+
+
+WHERE PRICEPSHARE > 15
+
+
+AND TO_CHAR(TRANSTIME,'HH12:MI:AM')='11:45:AM';
+
+
+2) Find the name of company which has highest shares price at 5.30 P.M. SQL> SELECT CNAME FROM TBL_SHARES WHERE PRICEPSHARE IN (SELECT MAX(PRICEPSHARE) FROM TBL_SHARES WHERE TO_CHAR(TRANSTIME,'HH12:MI:AM')='05:30:PM');
+
+
+Practical No. 07
+
+
+Aim: Create a table that stores spatial data and issue queries on it.
+
+
+1. Creating Table:
+
+
+SQL>create table university_15 (mkt_id number primary key, name varchar2(32), shape mdsys.sdo_geometry);
+
+
+2. Inserting values in the tables:
+
+
+Table Name1: university_15
+
+
+Format: university_15(mkt_id, name, shape)
+
+
+SQL> insert into university_15 values(
+
+
+1,
+
+
+'abc',
+
+
+mdsys.sdo_geometry( 2003, -- 2-dimensional polygon
+
+
+null.
+
+
+null,
+
+
+mdsys.sdo_elem_info_array(1,1003,3), -- one rectangle (1003 = exterior)mdsys.sdo_ordinate_array(1,1, 5,7) -- only 2 points needed to define rectangle
+)
+);
+
+
+SQL> INSERT INTO university_15 VALUES(
+
+
+2,
+
+
+'pqr',
+
+
+mdsys.sdo_geometry(
+
+
+2003, -- 2-dimensional polygon
+
+
+NULL.
+
+
+NULL,
+
+
+mdsys.sdo_elem_info_array(1,1003,1), -- one polygon (exterior ring) mdsys.sdo_ordinate_array(5,1, 8,1, 8,6, 5,7, 5,1)
+)
+);
+
+
+SQL> INSERT INTO university_15 VALUES(
+
+
+4,
+
+
+'xyz',
+
+
+mdsys.sdo_geometry( 2003, -- 2-dimensional polygon
+
+
+NULL,
+
+
+NULL,
+
+
+mdsys.sdo_elem_info_array(1,1003,4), -- one circle
+
+
+mdsys.sdo_ordinate_array(8,7, 10,9, 8,11)
+)
+);
+
+
+SQL> INSERT INTO user_sdo_geom_metadata VALUES (
+
+
+'university_15', 'shape',
+
+
+mdsys.sdo_dim_array(
+
+
+mdsys.sdo_dim_element('x', 0, 20, 0.005), mdsys.sdo_dim_element('y', 0, 20, 0.005)
+),
+NULL -- SRID
+);
+
+
+3. Creating index:
+
+
+create index university_spatial_idx on university_15(shape) indextype is mdsys.spatial_index;
+
+
+4. Firing queries on the created tables:
+
+
+1) Find the topological intersection of two geometries.
+
+
+SQL> select sdo_geom.sdo_intersection(c_a.shape, c_c.shape, 0.005)
+
+
+from university_15 c_a, university_15 c_c
+
+
+where c_a.name = 'abc' and c_c.name = 'mno';
+
+
+2) Find whether two geometric figures are equivalent to each other.
+
+
+SQL>select sdo_geom.relate(c_b.shape, 'anyinteract', c_d.shape, 0.005) from university_15 c_b, university_15 c_d
+
+
+where c_b.name = 'pqr' and c_d.name = 'xyz';
+
+
+SQL>select sdo_geom.relate(c_b.shape, 'anyinteract', c_a.shape, 0.005) from university_15 c_b, university_15 c_a
+
+
+where c_b.name = 'pqr' and c_a.name = 'abc';
+
+
+3) Find the areas of all direction locations.
+
+
+SQL>select name, sdo_geom.sdo_area(shape, 0.005) from university_15;
+
+
+4) Find the area of only one location abc.
+
+
+SQL>select c.name, sdo_geom.sdo_area(c.shape, 0.005) from university_15 c where
+
+
+c.name = 'abc':
+
+
+5) Find the distance between two geometries.
+
+
+SQL>select sdo_geom.sdo_distance(c_b.shape, c_d.shape, 0.005) from university_15 c_b, university_15 c_d where c_b.name = 'pqr' and c_d.name = 'xyz';
